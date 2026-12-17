@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basket comparison</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0 auto; padding: 3rem 1.2rem; max-width: 58rem; background: #faf9f6; color: #263430; font: 1rem/1.5 system-ui,sans-serif }
+  p { margin: .4rem 0 1rem }
+  input, button { font: inherit; border: 1px solid #b9c1bb; border-radius: .4rem; background: white; padding: .5rem .75rem; color: inherit; max-width: 100% }
+  input { min-width: 0; width: 100% }
+  input[type=file] { width: auto; margin-left: .5rem }
+  button, summary { cursor: pointer }
+  button:hover { border-color: #275a4c }
+  button[type=submit] { background: #184d40; color: white }
+  button:disabled { opacity: .5 }
+  .row { display: grid; grid-template-columns: 3fr 2fr 1.5fr 1.5fr auto; gap: .55rem; align-items: end; margin-top: .6rem }
+  label { display: block; font-weight: 500 }
+  .row input { display: block; margin-top: .25rem; font-weight: 400 }
+  section, details { margin-top: 1.25rem; padding: 1rem; border-radius: .55rem; border: 1px solid #d5dcd6; background: #fff }
+  .actions, .option { display: flex; gap: .6rem; align-items: center; justify-content: space-between; margin-top: 1rem }
+  .option { border-bottom: 1px solid #d5dcd6; padding-bottom: .4rem }
+  #error { color: #a42827; margin-top: 1rem }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr 1fr; border-bottom: 1px solid #d5dcd6; padding-bottom: 1rem }
+    input[type=file] { margin-left: 0 }
+  }
+</style>
+<script defer src="/basket.js"></script>
+<main>
+  <p>Use the same item name and quantity for equivalent offers at different stores. Totals exclude tax, fees and discounts.</p>
+  <details>
+    <summary>Choose from a DoorDash export</summary>
+    <label>JSONL file <input type="file" id="file" accept=".jsonl"></label>
+    <div id="choices" hidden>
+      <label>Search products <input type="search" id="search" autocomplete="off" spellcheck="false"></label>
+      <div id="products"></div>
+    </div>
+  </details>
+  <form id="form" autocomplete="off">
+    <div id="rows"></div>
+    <div class="actions">
+      <button type="button" id="add">Add offer</button>
+      <button type="submit" id="compare">Compare</button>
+    </div>
+  </form>
+  <p role="alert" id="error"></p>
+  <div id="results"></div>
+</main>
+</html>

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grocery-price-compare"
+version = "0.1.0"
+description = "Compare basket costs across merchants"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+price-compare = "price_compare.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["price_compare*"]
+
+[tool.setuptools.package-data]
+price_compare = ["basket.html", "basket.js"]
